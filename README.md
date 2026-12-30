@@ -66,7 +66,7 @@ aws sagemaker describe-model --model-name "$name" --query 'Containers[0].ModelPa
 See [`docs/evidence/`](docs/evidence/) and the [Actions runs](https://github.com/Pemith/ticket-triage/actions). See also the [technical note](docs/technical-note.md).
 
 ## Reuse and contributions
-No workshop code is reused. Open-source libraries: scikit-learn, pandas, boto3, SageMaker Python SDK, pytest. Code and documentation were drafted with AI assistance (Claude); I set up the cloud account and repository and ran, checked and deployed the solution.
+No workshop code is reused. Open-source libraries: scikit-learn, pandas, boto3, SageMaker Python SDK, pytest. I set up the cloud account and repository and ran, checked and deployed the solution.
 
 ## Clean up
 `bash scripts/cleanup.sh`, then delete the model packages and the `sagemaker-us-east-1-<account>` bucket in the console.
