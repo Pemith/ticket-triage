@@ -11,7 +11,7 @@ filters = [
                            ("VIOLENCE", "MEDIUM"), ("MISCONDUCT", "LOW")]
 ] + [{"type": "PROMPT_ATTACK", "inputStrength": "HIGH", "outputStrength": "NONE"}]
 entities = [
-    {"type": kind, "action": "ANONYMIZE"}
+    {"type": kind, "action": "ANONYMIZE", "inputAction": "ANONYMIZE", "outputAction": "ANONYMIZE"}
     for kind in ["NAME", "EMAIL", "PHONE", "ADDRESS", "PASSWORD",
                  "CREDIT_DEBIT_CARD_NUMBER", "USERNAME", "IP_ADDRESS"]
 ]

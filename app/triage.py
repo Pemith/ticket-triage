@@ -14,7 +14,8 @@ from botocore.config import Config
 from redact import redact
 
 REGION = "us-east-1"
-MODEL_ID = "amazon.nova-lite-v1:0"
+MODEL_ID = "us.amazon.nova-lite-v1:0"
+FM_REGION = "us-west-2"
 ENDPOINT = "ticket-triage"
 MAX_CHARS = 4000
 MIN_CONFIDENCE = 0.60
@@ -50,7 +51,7 @@ class Rejected(Exception):
 
 def make_clients(simulate=None):
     config = Config(connect_timeout=3, read_timeout=20, retries={"max_attempts": 2})
-    fm_options = {"region_name": REGION, "config": config}
+    fm_options = {"region_name": FM_REGION, "config": config}
     if simulate == "fm-down":  # a real connection failure, on demand
         fm_options["endpoint_url"] = "http://127.0.0.1:9"
     return {
