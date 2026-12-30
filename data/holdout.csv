@@ -1,0 +1,41 @@
+text,team
+Wifi drops every few minutes in the meeting room,network
+"Cannot reach the intranet, the connection just times out",network
+VPN client says it is unable to connect,network
+Our whole floor lost internet access,network
+Network is crawling when I download files,network
+Ethernet cable is plugged in but there is no connectivity,network
+The shared folder is unreachable from the branch office,network
+Calls keep freezing because the connection is unstable,network
+DNS error when opening any internal page,network
+Remote connection from home keeps timing out,network
+An email wants me to reset my password through a strange link,security
+I think someone else is logging into my account,security
+Antivirus warning says a trojan was detected,security
+I entered my credentials on a fake login page,security
+Got MFA approval requests that I did not start,security
+Files are encrypted and there is a ransom message,security
+A caller pretending to be IT asked for my password,security
+Suspicious attachment opened by mistake,security
+Alert about a sign in from an unknown country,security
+My mailbox is sending phishing messages to colleagues,security
+Payroll application gives an error on submit,application
+The finance app will not export the monthly report,application
+CRM closes by itself as soon as it opens,application
+HR portal page stays blank after login,application
+The ERP shows a database error when saving an order,application
+Software licence has expired and the tool will not start,application
+Excel plugin disappeared after the latest update,application
+Cannot save changes in the ticketing system,application
+The reporting dashboard shows wrong totals,application
+The expense system freezes when I attach a receipt,application
+Laptop does not switch on at all,hardware
+Screen flickers and then goes black,hardware
+Printer has a paper jam and a red light,hardware
+Several keys on my keyboard are stuck,hardware
+Battery only lasts forty minutes,hardware
+Docking station does not detect the second monitor,hardware
+The fan is noisy and the laptop gets very hot,hardware
+Microphone on my headset does not work,hardware
+Mouse stopped responding even with new batteries,hardware
+The laptop hinge is cracked,hardware
