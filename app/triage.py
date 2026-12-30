@@ -109,7 +109,7 @@ def summarise(client, text, team):
         modelId=MODEL_ID, system=[{"text": SYSTEM}],
         messages=[{"role": "user", "content": [
             {"text": f"Recommended team: {team}\n<ticket>\n{text}\n</ticket>"}]}],
-        inferenceConfig={"maxTokens": 500, "temperature": 0.2},
+        inferenceConfig={"maxTokens": 400, "temperature": 0.2},
     )
     return response["output"]["message"]["content"][0]["text"]
 
