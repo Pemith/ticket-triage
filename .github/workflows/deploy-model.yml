@@ -1,0 +1,29 @@
+name: deploy-model
+on:
+  workflow_dispatch:
+    inputs:
+      model_package_arn:
+        description: ARN of an APPROVED model package (an older one to roll back)
+        required: true
+permissions:
+  contents: read
+  id-token: write
+concurrency: deploy-model
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install boto3
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::117118479265:role/TicketTriageDeployRole
+          aws-region: us-east-1
+      - name: Deploy and verify
+        env:
+          MODEL_PACKAGE_ARN: ${{ inputs.model_package_arn }}
+        run: |
+          python deploy/deploy.py --model-package-arn "$MODEL_PACKAGE_ARN" \
+            --role-arn arn:aws:iam::117118479265:role/TicketTriageSageMakerRole
