@@ -5,15 +5,18 @@ Usage: python app/triage.py "ticket text" [--simulate fm-down|bad-output|unsafe-
 import argparse
 import json
 import logging
+import os
 import re
 from pathlib import Path
 
 import boto3
 from botocore.config import Config
 
+from gemini import BASE_URL, GeminiClient
 from redact import redact
 
 REGION = "us-east-1"
+FM_PROVIDER = os.environ.get("FM_PROVIDER", "gemini")  # or "bedrock"
 MODEL_ID = "us.amazon.nova-lite-v1:0"
 FM_REGION = "us-west-2"
 ENDPOINT = "ticket-triage"
@@ -54,10 +57,14 @@ def make_clients(simulate=None):
     fm_options = {"region_name": FM_REGION, "config": config}
     if simulate == "fm-down":  # a real connection failure, on demand
         fm_options["endpoint_url"] = "http://127.0.0.1:9"
+    if FM_PROVIDER == "bedrock":
+        fm = boto3.client("bedrock-runtime", **fm_options)
+    else:
+        fm = GeminiClient("http://127.0.0.1:9" if simulate == "fm-down" else BASE_URL)
     return {
         "classifier": boto3.client("sagemaker-runtime", region_name=REGION, config=config),
         "guardrail": boto3.client("bedrock-runtime", region_name=REGION, config=config),
-        "fm": boto3.client("bedrock-runtime", **fm_options),
+        "fm": fm,
     }
 
 
@@ -122,6 +129,8 @@ def triage(ticket, clients, guardrail, simulate=None):
 
     def fail(stage, error):
         reason = str(error) if isinstance(error, Rejected) else type(error).__name__
+        if getattr(error, "code", None):  # HTTP status from the model API
+            reason += f" {error.code}"
         log.warning("%s failed: %s", stage, reason)  # never log ticket text
         result["reasons"].append(f"{stage}: {reason}")
         return result

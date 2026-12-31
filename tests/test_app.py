@@ -78,3 +78,12 @@ def test_guardrail_outage_fails_closed():
     fake = Fake(guardrail_down=True)
     assert run(fake)["status"] == "fallback"
     assert fake.sent_to_models == []
+
+
+def test_missing_api_key_falls_back(monkeypatch):
+    from gemini import GeminiClient
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    fake = Fake()
+    result = triage("VPN drops", {"classifier": fake, "guardrail": fake, "fm": GeminiClient()},
+                    {"id": "x", "version": "1"})
+    assert result["status"] == "fallback" and result["team"] == "network"

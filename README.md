@@ -14,7 +14,7 @@ flowchart LR
   end
   subgraph Request
     U[Analyst ticket] --> P[Local PII redaction] --> I[Guardrail: input]
-    I --> S --> F[Bedrock Nova Lite] --> V[Schema and safety checks] --> O[Guardrail: output] --> H[Analyst review]
+    I --> S --> F[Gemini API] --> V[Schema and safety checks] --> O[Guardrail: output] --> H[Analyst review]
     I -- blocked or down --> B[Template fallback]
     F -- error --> B
     V -- invalid --> B
@@ -32,7 +32,7 @@ flowchart LR
 | `docs/` | Technical note and evidence |
 
 ## Setup and execution
-Prerequisites: an AWS account (us-east-1; Bedrock in us-west-2) and a SageMaker execution role named `TicketTriageSageMakerRole` with `AmazonSageMakerFullAccess`. The deploy workflow and OIDC script contain this account ID and repository name; change them to reuse elsewhere.
+Prerequisites: an AWS account (us-east-1), a Gemini API key and a SageMaker execution role named `TicketTriageSageMakerRole` with `AmazonSageMakerFullAccess`. The deploy workflow and OIDC script contain this account ID and repository name; change them to reuse elsewhere.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -50,9 +50,12 @@ Approve the version in Model Registry, then run the **deploy-model** workflow wi
 python deploy/invoke.py                  # authenticated
 python deploy/invoke.py --unsigned       # rejected (403)
 python scripts/create_guardrail.py       # once
+read -rsp "Gemini key: " GEMINI_API_KEY; export GEMINI_API_KEY
 python app/triage.py "The VPN keeps disconnecting"
 python app/triage.py "The VPN keeps disconnecting" --simulate fm-down   # or bad-output, unsafe-output
 ```
+
+The foundation model is Gemini by default. `FM_PROVIDER=bedrock` uses Amazon Nova Lite instead, if the account's Bedrock token limits allow.
 
 ## Rollback
 Run **deploy-model** with the previous Approved ARN, then verify:
